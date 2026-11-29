@@ -17,7 +17,7 @@ It's the dashboard I use every day, rebuilt here around a sample home so you can
 | **A room** | A photo of the room, an All switch, and a slider for each light. |
 | **Security** | Disarm, arm Home or arm Away. Both locks with their battery level. Every door with when it last opened or closed. Smoke, CO, glass break and water leak sensors in one row, and a list of sensor batteries that are running low. |
 | **Climate** | Two thermostats with separate heat-to and cool-to setpoints and mode buttons. Air quality (CO₂, VOC, radon, PM2.5) for two rooms, with a warning when a monitor's battery is low. |
-| **Music** | Album art, playback controls and volume. Tap speakers to add them to the group or take them out. Hold one to move the music there. Playlists start on whichever speakers are selected. |
+| **Music** | Album art, playback controls and volume. Tap speakers to add them to the group or take them out. Hold one to move the music there. Playlists start on whichever speakers are selected. Search for a song, album or playlist and tap a result to play it. |
 | **Scenes** | Mood scenes that show when each was last used ("Set 2 days ago"). Color scenes for each outdoor light, and whole-house buttons. |
 | **Cameras** | One large view with ten thumbnails underneath. A badge shows the latest detection ("Person · Now", "Vehicle · 9m"). Tap a thumbnail to make it the large view. Below the grid are quick buttons for the porch light, driveway light, floodlight, patio light and front door. |
 
@@ -58,7 +58,7 @@ The screenshots come from a test instance with sample devices and a made-up user
 | [state-switch](https://github.com/thomasloven/lovelace-state-switch) | Swapping the volume slider per speaker | 1.9.6 |
 | [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | Hiding the header on phones | 16.0.0 |
 
-Optional: [Music Assistant](https://music-assistant.io/). The `_ma` players handle playlists and moving music between speakers. Without it, play, pause, skip and volume still work on your regular speakers.
+Optional: [Music Assistant](https://music-assistant.io/). The `_ma` players handle playlists, search and moving music between speakers. Without it, play, pause, skip and volume still work on your regular speakers.
 
 ## Quickstart
 
