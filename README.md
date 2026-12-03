@@ -1,14 +1,25 @@
 <h1 id="waterline">
-  <img src="docs/cover.jpg" alt="Waterline on five phones: the Lights pop-up, the home screen with weather and favorites, the Cameras grid, the Music player and the Security pop-up, in light and dark mode">
+  <picture>
+    <source media="(max-width: 650px) and (prefers-color-scheme: dark)" srcset="docs/readme/cover-mobile-dark.jpg">
+    <source media="(max-width: 650px)" srcset="docs/readme/cover-mobile-light.jpg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/cover-dark.jpg">
+    <img src="docs/readme/cover-light.jpg" alt="Waterline: a phone dashboard for Home Assistant, shown as the home screen and the Lights sheet">
+  </picture>
 </h1>
 
-**Waterline is a phone dashboard for Home Assistant.** The first line of the home screen tells you whether the doors are locked, whether the alarm is on, and how many lights are still on. Tap anything to act on it. Every other screen is a pop-up sheet that slides over the home screen: lights, security, climate, music, scenes and cameras. It follows your phone's light or dark mode.
+**Waterline is a phone dashboard for Home Assistant.** The first line of the home screen tells you whether the doors are locked, whether the alarm is on, and how many lights are still on. Tap anything to act on it. Every other screen is a sheet that slides over the home screen: lights, security, climate, music, scenes and cameras. It follows your phone's light or dark mode.
 
 It's the dashboard I use every day, rebuilt here around a sample home so you can drop in your own devices.
 
-**[Set it up](#quickstart)** · [What's on each screen](#whats-on-each-screen) · [Make it yours](#make-it-yours) · [Full setup guide](SETUP.md)
+| Stage | Runs on | Tested | License |
+| --- | --- | --- | --- |
+| Live, my everyday dashboard | Home Assistant 2026.10+ and eight HACS cards | Home Assistant 2026.11.2 with sample devices | MIT |
 
-## What's on each screen
+**[Set it up](#quickstart)** · [Full setup guide](SETUP.md) · [Guide on forkthis](https://forkthis.ai/docs/waterline-home-assistant/)
+
+<a id="whats-on-each-screen"></a>
+
+## What it can do
 
 | Screen | What you can do |
 | --- | --- |
@@ -22,6 +33,8 @@ It's the dashboard I use every day, rebuilt here around a sample home so you can
 | **Cameras** | One large view with ten thumbnails underneath. A badge shows the latest detection ("Person · Now", "Vehicle · 9m"). Tap a thumbnail to make it the large view. Below the grid are quick buttons for the porch light, driveway light, floodlight, patio light and front door. |
 
 The tab bar at the bottom opens Lights, Security, Music and More. Kiosk Mode hides Home Assistant's own header and sidebar, and the button in the top-right corner gets you back to them.
+
+## See it
 
 <details>
 <summary>See every screen in light and dark</summary>
@@ -42,7 +55,11 @@ The tab bar at the bottom opens Lights, Security, Music and More. Kiosk Mode hid
 
 The screenshots come from a test instance with sample devices and a made-up user called Alex. The room photos and camera images are AI-generated stand-ins, not a real house.
 
-## Requirements
+## Quickstart
+
+<a id="requirements"></a>
+
+### Requirements
 
 - Home Assistant **2026.10 or newer**. Tested on 2026.11.2.
 - These frontend cards, installed through [HACS](https://hacs.xyz/):
@@ -60,7 +77,7 @@ The screenshots come from a test instance with sample devices and a made-up user
 
 Optional: [Music Assistant](https://music-assistant.io/). The `_ma` players handle playlists, search and moving music between speakers. Without it, play, pause, skip and volume still work on your regular speakers.
 
-## Quickstart
+### Install
 
 1. **Install the eight cards** above in HACS, then refresh the app or browser.
 2. **Add the helpers.** Copy [`packages/waterline.yaml`](packages/waterline.yaml) to `/config/packages/` and restart. It adds the two dropdowns the Music and Cameras pop-ups use and the three scripts behind the Alarm, Chill and holiday buttons. Its last lines explain how to add the Time & Date sensor that keeps the greeting current.
@@ -73,12 +90,25 @@ Optional: [Music Assistant](https://music-assistant.io/). The `_ma` players hand
 
 Open `/waterline-home/home` on your phone. You should see the greeting with your first name, and the light count should match the house. [SETUP.md](SETUP.md) walks through each step, including what to do when your home has fewer rooms or cameras than the sample.
 
+## How it’s built
+
+- **One paste.** The whole dashboard is a single `dashboard.yaml` of about 790 KB. Every card carries its own styles, so there's no theme file to install, and the raw configuration editor handles it fine.
+- **Sheets, not views.** The thirteen pop-ups (Lights, each room, Security, Climate, Music, Scenes, Cameras and more) are Bubble Card sheets on the home view, opened by a URL hash such as `#lights`. Closing one puts you back on the home screen.
+- **A small helpers package.** `packages/waterline.yaml` adds two dropdowns that remember the selected speaker and camera, and three scripts behind the Alarm, Chill and holiday buttons. The greeting and the "12m ago" times refresh from the Time & Date sensor.
+- **A rename step instead of hand edits.** `tools/rename.py` rewrites the sample entity IDs, camera prefixes and on-screen labels from your `my-entities.yaml`, and drops every card, row and list entry for a device you list under `remove:`. It always starts from the original file, so you can run it again after an update.
+- **Light on a phone.** Camera tiles use refreshing snapshots rather than ten live streams, which would exhaust the browser's connections. Fonts come from Google Fonts, with the system font as the fallback.
+
+## One design decision
+
+**Sheets instead of pages.** Every screen slides up over the home screen, so closing it puts you back where you started, with the status line still in view. A light you just switched off stays in the On now list for five minutes, in case you tapped the wrong one.
+
 ## Make it yours
 
 - **Rename rooms and scenes.** Use the `labels:` section of `my-entities.yaml`. "Family Room" changes to whatever you call that room everywhere it appears.
-- **Fewer cameras, doors or speakers.** The pop-ups keep their devices in short lists: `const C=[…]` for cameras, `const D=[…]` for doors, `const R=[…]` for speakers. Delete the entries you don't have from every copy of the list. [SETUP.md](SETUP.md#fewer-devices-than-the-sample) shows each list.
+- **Fewer cameras, doors or speakers.** List the ones you don't have under `remove:` in `my-entities.yaml`. They disappear from every screen, count and list. [SETUP.md](SETUP.md#fewer-devices-than-the-sample) has the details.
 - **Colors and fonts.** The palette is a set of `--wl-*` variables at the top of the greeting card, with a light set and a dark set. The headings use Bricolage Grotesque and the body text uses Hanken Grotesk, both loaded from Google Fonts. Swap them for any font you like, or delete the font link to use your phone's system font.
 - **Live video.** Camera tiles show snapshots that refresh every few seconds, which keeps ten cameras light on a phone. For live video in the large view, change `camera_view: auto` to `camera_view: live` on the cameras you want streamed. You can also swap in the [WebRTC Camera](https://github.com/AlexxIT/WebRTC) card for low-latency video.
+- **Fireplaces.** My own copy also has a Fireplaces pop-up for two Modern Flames fireplaces. Those cards live in their own repo because they need their own integration: [modern-flames-ha](https://github.com/jclark2496/modern-flames-ha).
 
 ## FAQ
 
@@ -88,16 +118,12 @@ Open `/waterline-home/home` on your phone. You should see the greeting with your
 
 **A light I turned off is still under On now.** That's on purpose, so a light you switched off by mistake is easy to turn back on. It drops off after five minutes.
 
-**Why is the file so big?** Every card carries its own styles, so the whole dashboard works from one paste with no theme file. It's about 790 KB, and the raw configuration editor handles it fine.
-
-## Fireplaces
-
-My own copy also has a Fireplaces pop-up for two Modern Flames fireplaces. Those controls live in a separate repo because they need their own integration: [modern-flames-ha](https://github.com/jclark2496/modern-flames-ha).
-
 ## Credits and license
 
 [MIT License](LICENSE). Thanks to the authors of button-card, Bubble Card, Mushroom, layout-card, card-mod, auto-entities, state-switch and Kiosk Mode. Their cards are installed separately and keep their own licenses.
 
 Waterline is an independent community project. It isn't affiliated with Home Assistant, the Open Home Foundation or any of the card authors.
 
-[Waterline on forkthis](https://forkthis.ai/waterline/)
+---
+
+<p><img src="docs/readme/fork.svg" width="18" height="18" alt=""> <b>Part of <a href="https://forkthis.ai/">forkthis</a></b> · projects and proofs of concept · <a href="https://forkthis.ai/waterline/">Waterline’s build note</a></p>
